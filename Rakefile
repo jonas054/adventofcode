@@ -1,6 +1,4 @@
-task default: 1
-
-task 1 do
-  ruby '1.rb'
+task :default do
   sh 'rubocop'
+  ruby '2b.rb'
 end
