@@ -11,3 +11,9 @@ Naming/MethodParameterName:
 
 Style/ExplicitBlockArgument:
   Enabled: false
+
+Style/ParallelAssignment:
+  Enabled: false
+
+Style/PerlBackrefs:
+  Enabled: false

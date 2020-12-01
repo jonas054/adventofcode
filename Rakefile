@@ -1,4 +1,4 @@
 task :default do
-  sh 'rubocop'
-  ruby '2b.rb'
+  sh 'rubocop -A --disable-uncorrectable'
+  ruby '3b.rb'
 end
