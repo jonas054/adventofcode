@@ -43,5 +43,6 @@ input.each do |line|
 end
 
 sleepiest_guard = sleep.max_by { |_id, minutes| minutes.length }.first
-chosen_minute = sleep[sleepiest_guard].group_by(&:to_i).max_by { |_minute, items| items.length }.first
+chosen_minute =
+  sleep[sleepiest_guard].group_by(&:to_i).max_by { |_minute, items| items.length }.first
 p sleepiest_guard * chosen_minute

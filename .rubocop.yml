@@ -17,3 +17,6 @@ Style/ParallelAssignment:
 
 Style/PerlBackrefs:
   Enabled: false
+
+Layout/LineLength:
+  Max: 100
