@@ -1,4 +1,4 @@
 task :default do
-  sh 'rubocop -A --disable-uncorrectable'
-  ruby '-I../2020 -rrainbow -rdebugging 7b.rb'
+  sh 'rubocop -A --disable-uncorrectable 8*.rb'
+  ruby '-I../2020 -rrainbow -rdebugging 8.rb'
 end
