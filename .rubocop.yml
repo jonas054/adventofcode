@@ -20,3 +20,12 @@ Style/PerlBackrefs:
 
 Layout/LineLength:
   Max: 100
+
+Style/NumericPredicate:
+  Enabled: false
+
+Style/Documentation:
+  Enabled: false
+
+Style/StructInheritance:
+  Enabled: false
