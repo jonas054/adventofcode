@@ -1,8 +1,4 @@
-class Node < Struct.new :prev, :next, :value
-  def to_s
-    "[#{prev.value} <#{value}> #{self.next.value}]"
-  end
-end
+Node = Struct.new :prev, :next, :value
 
 class Circle
   def initialize
@@ -14,7 +10,7 @@ class Circle
     @size = 1
   end
 
-  def insert(relative_ix, value) # rubocop:todo Metrics/AbcSize
+  def insert(relative_ix, value)
     ix = (@current_index + relative_ix) % @size
     node = find_node(ix)
     ix = @size if ix == 0
@@ -25,25 +21,6 @@ class Circle
     @current_index = ix
     @current_node = new_node
     @size += 1
-
-    raise unless @current_node.value == value
-  end
-
-  def display
-    raise unless @list_head.value == 0
-
-    node = @list_head
-    result = "[size: #{@size} index: #{@current_index} value: #{@current_node.value}]" \
-           " #{display_node(node)}"
-    while node.next != @list_head
-      node = node.next
-      result += " #{display_node(node)}"
-    end
-    result
-  end
-
-  def display_node(node)
-    node.value == @current_node.value ? "(#{node.value})" : node.value.to_s
   end
 
   def delete(relative_ix)
@@ -71,27 +48,23 @@ class Circle
   end
 end
 
-def main(nr_of_players, nr_of_marbles)
-  @circle = Circle.new
-  @next_marble = 1
+def main(nr_of_players, nr_of_marbles) # rubocop:todo Metrics/MethodLength
+  circle = Circle.new
+  next_marble = 1
   scores = Hash.new(0)
   loop do
     (1..nr_of_players).each do |player|
-      scores[player] += insert
-      return scores.values.max if @next_marble > nr_of_marbles + 1
+      points = 0
+      if next_marble % 23 == 0
+        points += next_marble + circle.delete(-7)
+      else
+        circle.insert(2, next_marble)
+      end
+      next_marble += 1
+      scores[player] += points
+      return scores.values.max if next_marble > nr_of_marbles + 1
     end
   end
-end
-
-def insert
-  points = 0
-  if @next_marble % 23 == 0
-    points += @next_marble + @circle.delete(-7)
-  else
-    @circle.insert(2, @next_marble)
-  end
-  @next_marble += 1
-  points
 end
 
 def show(nr_of_players, nr_of_marbles)
