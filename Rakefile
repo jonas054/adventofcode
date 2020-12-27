@@ -1,6 +1,6 @@
 task :default do
-  sh 'rubocop -A --disable-uncorrectable 19*.rb'
-  ruby '-I. -rrainbow -rdebugging 19b.rb'
+  sh 'rubocop -A --disable-uncorrectable 20*.rb'
+  ruby '-I. -rrainbow -rdebugging 20.rb'
 end
 
 task :fifteen do

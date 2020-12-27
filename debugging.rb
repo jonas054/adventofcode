@@ -1,19 +1,25 @@
+def output_with_color(color, *args)
+  args.each do |arg|
+    puts '  ' * (caller.length - 4) + Rainbow(arg).send(color)
+  end
+end
+
 def debug(*args)
-  puts '  ' * (caller.length - 1) + Rainbow(*args).yellow
+  output_with_color :yellow, *args
 end
 
 def info(*args)
-  puts '  ' * (caller.length - 1) + Rainbow(*args).cyan
+  output_with_color :cyan, *args
 end
 
 def warning(*args)
-  puts '  ' * (caller.length - 1) + Rainbow(*args).pink
+  output_with_color :pink, *args
 end
 
 def error(*args)
-  puts '  ' * (caller.length - 1) + Rainbow(*args).red
+  output_with_color :red, *args
 end
 
 def green(*args)
-  puts '  ' * (caller.length - 1) + Rainbow(*args).green
+  output_with_color :green, *args
 end
