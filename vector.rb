@@ -1,17 +1,10 @@
 Vector = Struct.new(:x, :y, :z)
 
 class Vector # :nodoc:
-  def +(other)
-    Vector.new(x + other.x, y + other.y, z + other.z)
-  end
-
-  def -(other)
-    Vector.new(x - other.x, y - other.y, z - other.z)
-  end
-
-  def apply_sign(a, b, c)
-    Vector.new(a * x, b * y, c * z)
-  end
+  def +(other) = Vector.new(x + other.x, y + other.y, z + other.z)
+  def -(other) = Vector.new(x - other.x, y - other.y, z - other.z)
+  def apply_sign(a, b, c) = Vector.new(a * x, b * y, c * z)
+  def to_2d = "(#{x},#{y})"
 
   def manhattan_distance_to(other)
     (x - other.x).abs + (y - other.y).abs + (z - other.z).abs
