@@ -11,17 +11,17 @@ EXAMPLE = <<~TEXT.freeze
   2311944581
 TEXT
 
-DIRECTIONS = [[1, 0], [0, 1], [-1, 0], [0, -1]].freeze
+DIRECTIONS = [1, 0 + 1i, -1, 0 - 1i].freeze
 
 def main(input)
-  @matrix = input.lines.map {_1.chomp.chars.map(&:to_i) }
+  @matrix = input.lines.map { _1.chomp.chars.map(&:to_i) }
   yield if block_given?
   paths = {}
-  path_forward_of_lowest_risk(0, 0, paths)
-  total_risk = { [max_x, max_y] => 0 }
+  path_forward_of_lowest_risk(0 + 0i, paths)
+  total_risk = { max => 0 }
   paths.each_key { |pos| total_risk[pos] = total_level(paths[pos]) }
   do_all_corrections(total_risk)
-  path = find_final_path(0, 0, total_risk)
+  path = find_final_path(0 + 0i, total_risk)
   # output(path)
   total_level(path)
 end
@@ -34,53 +34,50 @@ end
 
 def correct(total_risk)
   any_changes = false
-  total_risk.each_key do |x, y|
-    DIRECTIONS.map { |dx, dy| [x + dx, y + dy] }
-              .select { inside?(_1, _2) }
-              .each do |other_x, other_y|
-      other = @matrix[other_y][other_x] + total_risk[[other_x, other_y]]
-      next unless other < total_risk[[x, y]]
+  total_risk.each_key do |pos|
+    DIRECTIONS.map { |d| d + pos }.select { inside?(_1) }.each do |other_pos|
+      other_risk = risk(other_pos) + total_risk[other_pos]
+      next unless other_risk < total_risk[pos]
 
-      total_risk[[x, y]] = other
+      total_risk[pos] = other_risk
       any_changes = true
     end
   end
   any_changes
 end
 
-def path_forward_of_lowest_risk(start_x, start_y, paths)
-  return [] if start_x == max_x && start_y == max_y
+def path_forward_of_lowest_risk(start, paths)
+  return [] if start == max
 
-  cached = paths[[start_x, start_y]] and return cached
+  cached = paths[start] and return cached
 
-  best_x, best_y = next_step_forward(start_x, start_y).min_by do |x, y|
-    @matrix[y][x] + total_level(path_forward_of_lowest_risk(x, y, paths))
+  best = next_step_forward(start).min_by do |step|
+    risk(step) + total_level(path_forward_of_lowest_risk(step, paths))
   end
-  paths[[start_x, start_y]] = [[best_x, best_y]] +
-                              path_forward_of_lowest_risk(best_x, best_y, paths)
+  paths[start] = [best] + path_forward_of_lowest_risk(best, paths)
 end
 
-def find_final_path(start_x, start_y, total_risk)
-  return [] if start_x == max_x && start_y == max_y
+def find_final_path(start, total_risk)
+  return [] if start == max
 
-  positions = DIRECTIONS.map { |dx, dy| [start_x + dx, start_y + dy] }
-                        .select { inside?(_1, _2) }
-
-  best_x, best_y = positions.min_by { |x, y| @matrix[y][x] + total_risk[[x, y]] }
-  [[best_x, best_y]] + find_final_path(best_x, best_y, total_risk)
+  positions = DIRECTIONS.map { |d| start + d }.select { inside?(_1) }
+  best = positions.min_by { |pos| risk(pos) + total_risk[pos] }
+  [best] + find_final_path(best, total_risk)
 end
 
-def next_step_forward(x, y) = [[x + 1, y], [x, y + 1]].select { inside?(_1, _2) }
-def inside?(x, y) = (0..max_x).cover?(x) && (0..max_y).cover?(y)
+def next_step_forward(start) = [start + 1, start + 1i].select { inside?(_1) }
+def inside?(pos) = (0..max_x).cover?(pos.real) && (0..max_y).cover?(pos.imag)
+def max = Complex(max_x, max_y)
 def max_x = @matrix[0].length - 1
 def max_y = @matrix.length - 1
-
-def total_level(points) = points.map { @matrix[_2][_1] }.sum
+def total_level(points) = points.map { risk(_1) }.sum
+def risk(pos) = @matrix[pos.imag][pos.real]
 
 def output(path)
   @matrix.each_with_index do |row, y|
     row.each_with_index do |value, x|
-      print(path.include?([x, y]) || [x, y] == [0, 0] ? Rainbow(value).yellow : value)
+      pos = Complex(x, y)
+      print(path.include?(pos) || pos == 0 ? Rainbow(value).yellow : value)
     end
     puts
   end
