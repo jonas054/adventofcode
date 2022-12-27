@@ -18,37 +18,41 @@ TEXT
 def main(input, area_size)
   @sensors = {}
   input.lines.each do |line|
-    if line =~ /Sensor at x=(-?\d+), y=(-?\d+): closest beacon is at x=(-?\d+), y=(-?\d+)/
-      @sensors[Complex($1.to_i, $2.to_i)] = Complex($3.to_i, $4.to_i)
-    end
+    line =~ /Sensor at x=(-?\d+), y=(-?\d+): closest beacon is at x=(-?\d+), y=(-?\d+)/
+
+    sensor = Complex($1.to_i, $2.to_i)
+    @sensors[sensor] = manhattan_distance(sensor - Complex($3.to_i, $4.to_i))
   end
-  @no_beacons = {}
-  @sensors.each do |sensor, closest_beacon|
-    green sensor
-    mhd = manhattan_distance(closest_beacon - sensor)
-    info mhd
-    (-mhd..mhd).each do |dy|
-      next unless sensor.imag + dy >= 0
-      next unless sensor.imag + dy <= area_size
+  beacon = find_beacon(area_size)
+  p beacon.real * 4_000_000 + beacon.imag
+end
 
-      (-mhd..mhd).each do |dx|
-        next unless sensor.real + dx >= 0
-        next unless sensor.real + dx <= area_size
-
-        spot = sensor + Complex(dx, dy)
-        @no_beacons[spot] = true if manhattan_distance(spot - sensor) <= mhd
+# We know from the problem description that there's only one spot in the grid
+# that's not reached by any sensor. That means that the beacon we're looking
+# for must be just one step away from the reach of one or more sensors. So we
+# don't have to search the entire two-dimensional space. We can just walk along
+# the border of the area that is reached by each sensor.
+def find_beacon(area_size)
+  area_range = (0..area_size)
+  @sensors.each do |sensor, reach|
+    perimeter = reach + 1
+    (0..perimeter).each do |i|
+      j = perimeter - i
+      [Complex(i, j), Complex(-i, j), Complex(-i, -j), Complex(i, -j)].each do |delta|
+        candidate = sensor + delta
+        return candidate if area_range.cover?(candidate.real) &&
+                            area_range.cover?(candidate.imag) &&
+                            out_of_reach?(candidate)
       end
     end
   end
-  only = (0..area_size).to_a
-                       .repeated_permutation(2)
-                       .reject { @no_beacons.key?(Complex(_1, _2)) }
-  warning size: only.size
-  x, y = only.first
-  p x * 4_000_000 + y
+end
+
+def out_of_reach?(candidate)
+  @sensors.all? { |sensor, reach| manhattan_distance(sensor - candidate) > reach }
 end
 
 def manhattan_distance(distance) = distance.real.abs + distance.imag.abs
 
-main(EXAMPLE, 20)
-# main(File.read('15.input'), 4_000_000)
+main(EXAMPLE, 20) # 56000011
+main(File.read('15.input'), 4_000_000) # 10996191429555
