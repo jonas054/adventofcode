@@ -8,7 +8,7 @@ class Valve
   end
 end
 
-def get_max_pressure_release(valves, time_remaining)
+def get_max_pressure_release(valves, time_remaining, visited = [])
   # base case: no time remaining or no valves left to visit
   return 0 if time_remaining == 0 || valves.empty?
 
@@ -16,16 +16,21 @@ def get_max_pressure_release(valves, time_remaining)
 
   # try opening each valve and recursively find the maximum pressure release
   valves.each do |valve|
-    next_valves = valves.dup
-    next_valves.delete(valve)
-    pressure_release = valve.flow_rate + get_max_pressure_release(
-      next_valves + valve.tunnels, time_remaining - 2
-    )
+    next_valves = valves - [valve]
+
+    # don't visit a valve that has already been visited
+    next if visited.include?(valve.name)
+
+    next_valves += valves.select { |v| valve.tunnels.include?(v.name) }
+    pressure_release = valve.flow_rate +
+                       get_max_pressure_release(next_valves,
+                                                time_remaining - 2,
+                                                visited + [valve.name])
     max_pressure_release = [max_pressure_release, pressure_release].max
   end
 
   # try not opening any valves and recursively find the maximum pressure release
-  pressure_release = get_max_pressure_release(valves, time_remaining - 1)
+  pressure_release = get_max_pressure_release(valves, time_remaining - 1, visited)
   [max_pressure_release, pressure_release].max
 end
 
