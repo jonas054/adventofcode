@@ -15,7 +15,8 @@ REGEXP = /Valve (\w+) has flow rate=(\d+); tunnels? leads? to valves? ([\w, ]+)/
 
 def main(input)
   parse(input.lines)
-  @nr_of_working_valves = @rates.select { _2 > 0 }.size
+  @working_valves = @rates.select { _2 > 0 }.keys
+  @best_so_far = 0
 
   p released_pressure(['AA'], {}, 30)
 end
@@ -33,22 +34,29 @@ def parse(lines)
 end
 
 def released_pressure(visited, open_valves, minutes_left)
-  if minutes_left < 2 || open_valves.size == @nr_of_working_valves
-    return open_valves.values.sum
+  m = minutes_left - 1
+  if m < 1 || max_reachable_pressure(open_valves, m) <= @best_so_far
+    sum = open_valves.values.sum
+    @best_so_far = sum if sum > @best_so_far
+    return sum
   end
 
   current = visited.last
   candidates = [0]
   if @rates[current] > 0 && !open_valves.key?(current)
-    m = minutes_left - 1
     candidates << released_pressure([current],
                                     open_valves.merge(current => @rates[current] * m),
                                     m)
   end
   candidates += (@map[current] - visited).map do |destination|
-    released_pressure(visited + [destination], open_valves, minutes_left - 1)
+    released_pressure(visited + [destination], open_valves, m)
   end
   candidates.max
+end
+
+def max_reachable_pressure(open_valves, minutes_left)
+  (@working_valves - open_valves.keys).map { @rates[_1] }.sum * minutes_left +
+    open_valves.values.sum
 end
 
 main(EXAMPLE) # 1651
