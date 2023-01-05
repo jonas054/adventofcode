@@ -15,9 +15,6 @@ REGEXP = /Valve (\w+) has flow rate=(\d+); tunnels? leads? to valves? ([\w, ]+)/
 
 def main(input)
   parse(input.lines)
-  @working_valves = @rates.select { _2 > 0 }.keys
-  @best_so_far = 0
-
   p released_pressure(['AA'], {}, 30)
 end
 
@@ -31,27 +28,44 @@ def parse(lines)
     @map[from] = to
     @rates[from] = rate
   end
+  @working_valves = @rates.select { _2 > 0 }.keys
+  @best_so_far = 0
 end
 
 def released_pressure(visited, open_valves, minutes_left)
   m = minutes_left - 1
-  if m < 1 || max_reachable_pressure(open_valves, m) <= @best_so_far
-    sum = open_valves.values.sum
-    @best_so_far = sum if sum > @best_so_far
-    return sum
-  end
+  sum = break_early(open_valves, m) and return sum
 
   current = visited.last
-  candidates = [0]
-  if @rates[current] > 0 && !open_valves.key?(current)
-    candidates << released_pressure([current],
-                                    open_valves.merge(current => @rates[current] * m),
-                                    m)
-  end
-  candidates += (@map[current] - visited).map do |destination|
-    released_pressure(visited + [destination], open_valves, m)
-  end
-  candidates.max
+  all_alternatives = alternatives(current, visited, open_valves)
+  return open_valves.values.sum if all_alternatives.empty?
+
+  all_alternatives.map do |action|
+    if action == :open
+      released_pressure([current], open_more(open_valves, m, [current]), m)
+    else
+      released_pressure(visited + [action], open_valves, m)
+    end
+  end.max
+end
+
+def break_early(open_valves, minutes_left)
+  return unless minutes_left < 1 ||
+                max_reachable_pressure(open_valves, minutes_left) <= @best_so_far
+
+  sum = open_valves.values.sum
+  @best_so_far = sum if sum > @best_so_far
+  sum
+end
+
+def alternatives(current_pos, visited, open_valves)
+  alt = @map[current_pos] - visited
+  @rates[current_pos] > 0 && !open_valves.key?(current_pos) ? [:open] + alt : alt
+end
+
+def open_more(open_valves, minutes_left, current)
+  current.each { open_valves = open_valves.merge(_1 => @rates[_1] * minutes_left) }
+  open_valves
 end
 
 def max_reachable_pressure(open_valves, minutes_left)

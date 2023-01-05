@@ -2,19 +2,12 @@ require './16a'
 
 def main(input)
   parse(input.lines)
-  @working_valves = @rates.select { _2 > 0 }.keys
-  @best_so_far = 0
-
   p released_pressure(['AA'], ['AA'], {}, 26)
 end
 
 def released_pressure(visited_by_human, visited_by_elephant, open_valves, minutes_left)
   m = minutes_left - 1
-  if m < 1 || max_reachable_pressure(open_valves, m) <= @best_so_far
-    sum = open_valves.values.sum
-    @best_so_far = sum if sum > @best_so_far
-    return sum
-  end
+  sum = break_early(open_valves, m) and return sum
 
   current_human = visited_by_human.last
   current_elephant = visited_by_elephant.last
@@ -43,16 +36,6 @@ def released_pressure(visited_by_human, visited_by_elephant, open_valves, minute
                         visited_by_elephant + [elephant_action], open_valves, m)
     end
   end.max
-end
-
-def open_more(open_valves, minutes_left, current)
-  current.each { open_valves = open_valves.merge(_1 => @rates[_1] * minutes_left) }
-  open_valves
-end
-
-def alternatives(current_pos, visited, open_valves)
-  alt = @map[current_pos] - visited
-  @rates[current_pos] > 0 && !open_valves.key?(current_pos) ? [:open] + alt : alt
 end
 
 def max_reachable_pressure(open_valves, minutes_left)
