@@ -59,5 +59,7 @@ def max_reachable_pressure(open_valves, minutes_left)
     open_valves.values.sum
 end
 
-main(EXAMPLE) # 1651
-main(File.read('16.input')) # 1915
+if $PROGRAM_NAME == __FILE__
+  main(EXAMPLE) # 1651
+  main(File.read('16.input')) # 1915
+end
