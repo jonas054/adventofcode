@@ -1,4 +1,8 @@
+@debugging = true
+
 def output_with_color(color, *args)
+  return unless @debugging
+
   args.each do |arg|
     puts(('  ' * (caller.length - 4)) + Rainbow(arg).send(color))
   end
@@ -26,6 +30,12 @@ end
 
 def assert(condition)
   raise "FAILED: #{read_code(caller[0])}" unless condition
+end
+
+def assert_equal(a, b)
+  return if a == b
+
+  raise "\nEXPECTED #{a.inspect}\nWAS: #{b.inspect}\n#{read_code(caller[0])}"
 end
 
 def read_code(line)
