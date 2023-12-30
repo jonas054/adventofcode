@@ -35,7 +35,9 @@ end
 def assert_equal(a, b)
   return if a == b
 
-  raise "\nEXPECTED #{a.inspect}\nWAS: #{b.inspect}\n#{read_code(caller[0])}"
+  output_with_color :red, "\nEXPECTED #{a.inspect}"
+  output_with_color :green, "WAS: #{b.inspect}"
+  raise read_code(caller[0]).to_s
 end
 
 def read_code(line)
