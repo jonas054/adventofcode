@@ -35,10 +35,14 @@ end
 def assert_equal(a, b)
   return if a == b
 
+  saved = @debugging
+  @debugging = true
   print "\nEXPECTED: "
   output_with_color :red, a.inspect
   print 'WAS:      '
   output_with_color :green, b.inspect
+  @debugging = saved
+
   raise read_code(caller[0]).to_s
 end
 

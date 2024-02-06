@@ -34,6 +34,9 @@ Style/PerlBackrefs:
 Style/NumericPredicate:
   Enabled: false
 
+Style/StringConcatenation:
+  Enabled: false
+
 Lint/AmbiguousOperatorPrecedence:
   Enabled: false
 
