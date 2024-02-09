@@ -7,35 +7,40 @@ EXAMPLE = <<~TEXT
   ?###???????? 3,2,1
 TEXT
 
+@search = {}
+
 def main(input)
-  max = input.lines.size
-  input.lines.each_with_index.sum do |line, ix|
-    green "#{100 * ix / max}% #{line.chomp}"
+  input.lines.map do |line|
     pattern, counts = line.chomp.split
-    pattern = ([pattern] * 5).join('?')
-    counts = ([counts] * 5).join(',')
-    search(pattern + '.', counts.split(',').map(&:to_i))
-  end
+    search(([pattern] * 5).join('?') + '.',
+           ([counts] * 5).join(',').split(',').map(&:to_i))
+  end.sum
 end
 
 def search(pattern, counts, mode = :next)
-  return pattern.include?('#') ? 0 : 1 if counts.empty?
-  return 0 if counts.sum > pattern.count('#?')
-
-  case pattern[0]
-  when '.'
-    mode == :next ? search(pattern[1..], counts) : 0
-  when '#'
-    if counts.first == 1
-      pattern[1] == '#' ? 0 : search(pattern[2..], counts[1..])
+  @search[[pattern, counts, mode]] ||=
+    if counts.empty?
+      pattern.include?('#') ? 0 : 1
+    elsif counts.sum > pattern.count('#?')
+      0
     else
-      search(pattern[1..], [counts.first - 1] + counts[1..], :continue)
+      rest = pattern[1..]
+      case pattern[0]
+      when '.'
+        mode == :next ? search(rest, counts) : 0
+      when '#'
+        c = counts.first
+        if c == 1
+          pattern[1] == '#' ? 0 : search(pattern[2..], counts[1..])
+        else
+          search(rest, [c - 1] + counts[1..], :continue)
+        end
+      when '?'
+        search("##{rest}", counts, mode) + (mode == :continue ? 0 : search(rest, counts))
+      end
     end
-  when '?'
-    pattern[0] = '#'
-    search(pattern, counts, mode) + (mode == :continue ? 0 : search(pattern[1..], counts))
-  end
 end
 
-p main(EXAMPLE) # 525152
-# p main(File.read('12.input'))
+assert_equal 525_152, main(EXAMPLE)
+assert_equal 11_607_695_322_318, main(File.read('12.input'))
+green 'ok'
