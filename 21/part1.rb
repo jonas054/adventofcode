@@ -20,17 +20,6 @@ PUZZLE_INPUT = <<~TEXT
   083A
 TEXT
 
-def main(input)
-  input.split.map { |code| press_numeric_keypad(code.chars) }
-end
-
-NUMERIC = <<~TEXT
-  789
-  456
-  123
-   0A
-TEXT
-
 # +---+---+---+
 # | 7 | 8 | 9 |
 # +---+---+---+
@@ -41,75 +30,68 @@ TEXT
 #     | 0 | A |
 #     +---+---+
 
-MAP = {
-  'A' => ['3', nil, '0', nil], # N, S, W, E
-  '0' => ['2', nil, nil, 'A'],
-  '1' => ['4', nil, nil, '2'],
-  '2' => ['5', '0', '1', '3'],
-  '3' => ['6', 'A', '2', nil],
-  '4' => ['7', '1', nil, '5'],
-  '5' => ['8', '2', '4', '6'],
-  '6' => ['9', '3', '5', nil],
-  '7' => [nil, '4', nil, '8'],
-  '8' => [nil, '5', '7', '9'],
-  '9' => [nil, '6', '8', nil],
+NUMERIC_KEYPAD_MAP = {
+  'A' => {'3' => '^',             '0' => '<'},
+  '0' => {'2' => '^',                         'A' => '>'},
+  '1' => {'4' => '^',                         '2' => '>'},
+  '2' => {'5' => '^', '0' => 'v', '1' => '<', '3' => '>'},
+  '3' => {'6' => '^', 'A' => 'v', '2' => '<'},
+  '4' => {'7' => '^', '1' => 'v',             '5' => '>'},
+  '5' => {'8' => '^', '2' => 'v', '4' => '<', '6' => '>'},
+  '6' => {'9' => '^', '3' => 'v', '5' => '<'},
+  '7' => {            '4' => 'v',             '8' => '>'},
+  '8' => {            '5' => 'v', '7' => '<', '9' => '>'},
+  '9' => {            '6' => 'v', '8' => '<'},
 }
 
-def press_numeric_keypad(keys)
-  # green "press_numeric_keypad(#{keys})"
-  current = 'A'
-  paths = []
-  keys.each do |key|
-    paths << shortest_paths(current, key).map { _1 + 'A' }
-    current = key
+#     +---+---+
+#     | ^ | A |
+# +---+---+---+
+# | < | v | > |
+# +---+---+---+
+
+DIRECTION_KEYPAD_MAP = {
+  'A' => {'>' => 'v', '^' => '<'},
+  '^' => {'v' => 'v',             'A' => '>'},
+  '<' => {                        'v' => '>'},
+  'v' => {'^' => '^', '<' => '<', '>' => '>'},
+  '>' => {'A' => '^', 'v' => '<'},
+}
+
+def main(input, levels)
+  input.split.map do |code|
+    paths = press_keypad(code, NUMERIC_KEYPAD_MAP)
+    levels.times do |i|
+      paths = shortest(paths.map { press_keypad(_1, DIRECTION_KEYPAD_MAP) }.flatten).uniq
+    end
+    paths
   end
-  combinations(paths).flatten.uniq
 end
 
-def combinations(paths, accumulator = '')
-  # green "combinations(#{paths}, #{accumulator})"
-  head = paths.first
-  if head
-    head.map { combinations(paths[1..],  accumulator + _1) }
-  else
-    accumulator
+def press_keypad(keys, keypad_map)
+  paths = (['A'] + keys.chars).each_cons(2).map do |from, to|
+    shortest(all_paths(from, to, [from], keypad_map)).map { _1 + 'A' }
   end
+  combinations(paths, '').flatten
 end
 
-STOP = ['x']
+def combinations(paths, accumulator)
+  paths.first&.map { combinations(paths[1..],  accumulator + _1) } || accumulator
+end
 
-def shortest_paths(from, to)
-  all = all_paths(from, to, [from])
+def shortest(all)
   min_length = all.map(&:length).min
   all.select { _1.length == min_length}
 end
 
-def all_paths(from, to, passed)
-  # green "all_paths(#{from.inspect}, #{to.inspect}, #{passed})"
-  return STOP if passed.include?(to)
-  return 'A' if from == to
+def all_paths(from, to, passed, keypad_map)
+  possible = keypad_map[from]
+  return [possible[to]] if possible.key?(to)
 
-  possible = MAP[from]
-  result = if possible.include?(to)
-             [direction(possible.index(to))]
-           else
-             paths = possible.each_with_index.map do |step, ix|
-               if !step || passed.include?(step)
-                 STOP
-               else
-                 all_paths(step, to, passed + [step]).map { direction(ix) + _1 }
-               end
-             end
-             # debug paths
-             paths.reject { _1.flatten.include?(STOP.first) }
-           end.flatten
-  # green "=> #{result.inspect}"
-  result
+  possible.flat_map do |step, dir|
+    passed.include?(step) ? [] : all_paths(step, to, passed + [step], keypad_map).map { dir + _1 }
+  end
 end
 
-def direction(key)
-  '^v<>'[key]
-end
-
-green main(MINI_EXAMPLE).map(&:sort) == [['<A^A>^^AvvvA', '<A^A^>^AvvvA', '<A^A^^>AvvvA']].map(&:sort)
-pp main(EXAMPLE)
+green main(MINI_EXAMPLE, 0).map(&:sort) == [['<A^A>^^AvvvA', '<A^A^>^AvvvA', '<A^A^^>AvvvA']].map(&:sort)
+# pp main(MINI_EXAMPLE, 2).flatten.map(&:length).uniq
