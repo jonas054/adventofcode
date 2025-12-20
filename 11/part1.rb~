@@ -1,0 +1,40 @@
+# frozen_string_literal: true
+
+EXAMPLE = <<~TEXT
+  aaa: you hhh
+  you: bbb ccc
+  bbb: ddd eee
+  ccc: ddd eee fff
+  ddd: ggg
+  eee: out
+  fff: out
+  ggg: out
+  hhh: ccc fff iii
+  iii: out
+TEXT
+
+def main(input)
+  build_table(input)
+  all_paths('you').length
+end
+
+def build_table(input)
+  @table = {}
+  input.lines.map(&:chomp).each do |line|
+    @table[$1] = $2.split if line =~ /(\w+):([ \w]+)/
+  end
+end
+
+def all_paths(start)
+  if start == 'out'
+    [['out']]
+  else
+    @table[start].reduce(:+) do |step|
+      all_paths(step).map { [start] + _1 }
+    end
+
+  end
+end
+
+green main(EXAMPLE) # 5
+green main(File.read('input.txt')) # 674
