@@ -8,22 +8,23 @@ TEXT
 
 def main(input)
   input.lines.map(&:chomp).sum do |line|
-    next unless line =~ /\[(.*)\] (\(.*\)) (\{.*\})/
+    next unless line =~ /\[(.*)\] (\(.*\)) \{(.*)\}/
 
-    goal = $1
-    buttons = $2.split.map { _1[1..-2].split(',').map(&:to_i) }
+    @goal = $1
+    @buttons = $2.split.map { _1[1..-2].split(',').map(&:to_i) }
+
     @fewest_pushes = {}
-    fewest_pushes('.' * goal.length, goal, [], buttons)
+    fewest_pushes('.' * @goal.length, [])
   end
 end
 
-def fewest_pushes(from, to, passed_steps, buttons)
-  @fewest_pushes[from] ||= if from == to
+def fewest_pushes(from, passed_steps)
+  @fewest_pushes[from] ||= if from == @goal
                              0
                            else
-                             lights = buttons.map { push(_1, from) } - passed_steps
+                             lights = @buttons.map { push(_1, from) } - passed_steps
                              lights.map do |light|
-                               1 + fewest_pushes(light, to, passed_steps + [light], buttons)
+                               1 + fewest_pushes(light, passed_steps + [light])
                              end.min || 1_000_000_000
                            end
 end
@@ -34,5 +35,7 @@ def push(button, from)
   new_lights
 end
 
-green main(EXAMPLE) # 7
-green main(File.read('input.txt')) # 507
+if $PROGRAM_NAME == __FILE__
+  green main(EXAMPLE) # 7
+  green main(File.read('input.txt')) # 507
+end
