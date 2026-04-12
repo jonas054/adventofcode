@@ -1,23 +1,7 @@
 require '../debugging'
 
 MINI_EXAMPLE = <<~TEXT
-  029A
-TEXT
-
-EXAMPLE = <<~TEXT
-  029A
-  980A
-  179A
-  456A
-  379A
-TEXT
-
-PUZZLE_INPUT = <<~TEXT
-  413A
-  480A
-  682A
-  879A
-  083A
+  0
 TEXT
 
 # +---+---+---+
@@ -58,40 +42,87 @@ DIRECTION_KEYPAD_MAP = {
   '>' => {'A' => '^', 'v' => '<'},
 }
 
-def main(input, levels)
-  input.split.map do |code|
-    paths = press_keypad(code, NUMERIC_KEYPAD_MAP)
-    levels.times do |i|
-      paths = shortest(paths.map { press_keypad(_1, DIRECTION_KEYPAD_MAP) }.flatten).uniq
+def main(input)
+  input.split.each do |code|
+    result = "A#{code}".chars.each_cons(2).map do |from, to|
+      info from => to
+      all_shortest_paths(from, to, NUMERIC_KEYPAD_MAP)
     end
-    paths
+    result
   end
 end
 
-def press_keypad(keys, keypad_map)
-  paths = (['A'] + keys.chars).each_cons(2).map do |from, to|
-    shortest(all_paths(from, to, [from], keypad_map)).map { _1 + 'A' }
+def all_shortest_paths(from, to, keypad_map = NUMERIC_KEYPAD_MAP, passed = from)
+  return [''] if from == to
+
+  ways = keypad_map[from]
+  direct = ways[to]
+  return [direct] if direct
+
+  result = ways.reject { passed.include?(_1) }.map do |key, direction|
+    all_shortest_paths(key, to, keypad_map, key + passed).map { direction + _1 }
+  end.flatten
+  min_length = result.map(&:length).min
+  result.reject { _1.length > min_length }.sort
+end
+
+def validate(result, expected)
+  info "validate(#{result}, #{expected})"
+  result.each do |segment|
+    length = segment[0].length
+    if segment.none? { expected[0, length] == _1 }
+      raise "Could not match #{expected[0, length].inspect} against any of #{segment}"
+    end
+    green expected[0, length]
+    expected = expected[length..]
   end
-  combinations(paths, '').flatten
-end
-
-def combinations(paths, accumulator)
-  paths.first&.map { combinations(paths[1..],  accumulator + _1) } || accumulator
-end
-
-def shortest(all)
-  min_length = all.map(&:length).min
-  all.select { _1.length == min_length}
-end
-
-def all_paths(from, to, passed, keypad_map)
-  possible = keypad_map[from]
-  return [possible[to]] if possible.key?(to)
-
-  possible.flat_map do |step, dir|
-    passed.include?(step) ? [] : all_paths(step, to, passed + [step], keypad_map).map { dir + _1 }
+  if expected.empty?
+    puts "valid"
+  else
+    info "valid, remaining: #{expected}"
   end
 end
 
-green main(MINI_EXAMPLE, 0).map(&:sort) == [['<A^A>^^AvvvA', '<A^A^>^AvvvA', '<A^A^^>AvvvA']].map(&:sort)
-# pp main(MINI_EXAMPLE, 2).flatten.map(&:length).uniq
+def dive(from, to, depth = 2)
+end
+
+assert_equal %w[>], dive('0', 'A')
+# assert_equal %w[>>v  >v>], all_shortest_paths('1', 'A')
+# assert_equal %w[>v  v>], all_shortest_paths('2', 'A')
+# assert_equal %w[v], all_shortest_paths('3', 'A')
+# assert_equal %w[v], all_shortest_paths('3', 'A')
+# assert_equal %w[>>vv >v>v >vv> v>>v v>v>], all_shortest_paths('4', 'A')
+
+# validate(main('0', 0), '<A')
+# validate(main('02', 0), '<A^A')
+# validate(main('029', 0), '<A^A>^^A')
+# validate(main('029A', 0), '<A^A>^^AvvvA')
+# validate(main(MINI_EXAMPLE, 0), '<A^A>^^AvvvA')
+# validate(main('0', 1), 'v<<A>>^A')
+# validate(main('02', 1), 'v<<A>>^A<A>A')
+# validate(main('029', 1), 'v<<A>>^A<A>AvA<^AA>A')
+# validate(main(MINI_EXAMPLE, 1), 'v<<A>>^A<A>AvA<^AA>A<vAAA>^A')
+
+
+# main('029A')
+puts 'ok'
+
+# +---+---+---+
+# | 7 | 8 | 9 |
+# +---+---+---+
+# | 4 | 5 | 6 |
+# +---+---+---+
+# | 1 | 2 | 3 |
+# +---+---+---+
+#     | 0 | A |
+#     +---+---+
+
+#     +---+---+
+#     | ^ | A |
+# +---+---+---+
+# | < | v | > |
+# +---+---+---+
+
+# v<<A >>^A <A >A vA <^A A >A <vA A A >^A
+#    <       ^     >   ^ ^      v v v
+#         0     2           9           A

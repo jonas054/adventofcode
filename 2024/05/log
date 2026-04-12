@@ -1,0 +1,74 @@
+47|53
+while grep -q "53.*47" badlist; do echo BEFORE; cat badlist; sed "/53.*47/ s/53/tmp/;/tmp/ s/47/53/;s/tmp/47/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+97|13
+while grep -q "13.*97" badlist; do echo BEFORE; cat badlist; sed "/13.*97/ s/13/tmp/;/tmp/ s/97/13/;s/tmp/97/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+97|61
+while grep -q "61.*97" badlist; do echo BEFORE; cat badlist; sed "/61.*97/ s/61/tmp/;/tmp/ s/97/61/;s/tmp/97/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+97|47
+while grep -q "47.*97" badlist; do echo BEFORE; cat badlist; sed "/47.*97/ s/47/tmp/;/tmp/ s/97/47/;s/tmp/97/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+75|29
+while grep -q "29.*75" badlist; do echo BEFORE; cat badlist; sed "/29.*75/ s/29/tmp/;/tmp/ s/75/29/;s/tmp/75/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+61|13
+while grep -q "13.*61" badlist; do echo BEFORE; cat badlist; sed "/13.*61/ s/13/tmp/;/tmp/ s/61/13/;s/tmp/61/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+75|53
+while grep -q "53.*75" badlist; do echo BEFORE; cat badlist; sed "/53.*75/ s/53/tmp/;/tmp/ s/75/53/;s/tmp/75/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+29|13
+while grep -q "13.*29" badlist; do echo BEFORE; cat badlist; sed "/13.*29/ s/13/tmp/;/tmp/ s/29/13/;s/tmp/29/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+BEFORE
+61,13,29
+75,97,47,61,53
+97,13,75,29,47
+AFTER
+61,29,13
+75,97,47,61,53
+97,29,75,13,47
+97|29
+while grep -q "29.*97" badlist; do echo BEFORE; cat badlist; sed "/29.*97/ s/29/tmp/;/tmp/ s/97/29/;s/tmp/97/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+53|29
+while grep -q "29.*53" badlist; do echo BEFORE; cat badlist; sed "/29.*53/ s/29/tmp/;/tmp/ s/53/29/;s/tmp/53/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+61|53
+while grep -q "53.*61" badlist; do echo BEFORE; cat badlist; sed "/53.*61/ s/53/tmp/;/tmp/ s/61/53/;s/tmp/61/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+97|53
+while grep -q "53.*97" badlist; do echo BEFORE; cat badlist; sed "/53.*97/ s/53/tmp/;/tmp/ s/97/53/;s/tmp/97/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+61|29
+while grep -q "29.*61" badlist; do echo BEFORE; cat badlist; sed "/29.*61/ s/29/tmp/;/tmp/ s/61/29/;s/tmp/61/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+47|13
+while grep -q "13.*47" badlist; do echo BEFORE; cat badlist; sed "/13.*47/ s/13/tmp/;/tmp/ s/47/13/;s/tmp/47/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+BEFORE
+61,29,13
+75,97,47,61,53
+97,29,75,13,47
+AFTER
+61,29,13
+75,97,47,61,53
+97,29,75,47,13
+75|47
+while grep -q "47.*75" badlist; do echo BEFORE; cat badlist; sed "/47.*75/ s/47/tmp/;/tmp/ s/75/47/;s/tmp/75/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+97|75
+while grep -q "75.*97" badlist; do echo BEFORE; cat badlist; sed "/75.*97/ s/75/tmp/;/tmp/ s/97/75/;s/tmp/97/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+BEFORE
+61,29,13
+75,97,47,61,53
+97,29,75,47,13
+AFTER
+61,29,13
+97,75,47,61,53
+97,29,75,47,13
+47|61
+while grep -q "61.*47" badlist; do echo BEFORE; cat badlist; sed "/61.*47/ s/61/tmp/;/tmp/ s/47/61/;s/tmp/47/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+75|61
+while grep -q "61.*75" badlist; do echo BEFORE; cat badlist; sed "/61.*75/ s/61/tmp/;/tmp/ s/75/61/;s/tmp/75/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+47|29
+while grep -q "29.*47" badlist; do echo BEFORE; cat badlist; sed "/29.*47/ s/29/tmp/;/tmp/ s/47/29/;s/tmp/47/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+BEFORE
+61,29,13
+97,75,47,61,53
+97,29,75,47,13
+AFTER
+61,29,13
+97,75,47,61,53
+97,47,75,29,13
+75|13
+while grep -q "13.*75" badlist; do echo BEFORE; cat badlist; sed "/13.*75/ s/13/tmp/;/tmp/ s/75/13/;s/tmp/75/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
+53|13
+while grep -q "13.*53" badlist; do echo BEFORE; cat badlist; sed "/13.*53/ s/13/tmp/;/tmp/ s/53/13/;s/tmp/53/" badlist > tmp; mv tmp badlist; echo AFTER; cat badlist; done
