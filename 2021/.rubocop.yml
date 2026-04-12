@@ -3,6 +3,8 @@ inherit_from: .rubocop_todo.yml
 AllCops:
   NewCops: enable
   TargetRubyVersion: 3.0
+  Exclude:
+    - 24a.rb
 
 Layout/LineLength:
   Max: 90

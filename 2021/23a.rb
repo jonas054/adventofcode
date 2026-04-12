@@ -115,7 +115,7 @@ end
 def best_of(paths)
   raise unless paths.map(&:last).uniq == [:home]
 
-  paths.map { _1[0..-2]}.map do |path|
+  paths.map { _1[0..-2] }.map do |path|
     path.map do |hash|
       from, value = hash.first.to_a
       from.manhattan_distance_to(value[:to]) * SCORING[value[:amphipod]]
