@@ -2,73 +2,63 @@ Node = Struct.new :prev, :next, :value
 
 class Circle
   def initialize
-    @list_head = Node.new(nil, nil, 0)
-    @current_index = 0
-    @current_node = @list_head
+    @current_node = Node.new(nil, nil, 0)
     @current_node.next = @current_node
     @current_node.prev = @current_node
     @size = 1
   end
 
   def insert(relative_ix, value)
-    ix = (@current_index + relative_ix) % @size
-    node = find_node(ix)
-    ix = @size if ix == 0
+    node = find_node(@current_node, relative_ix)
     new_node = Node.new(node.prev, node, value)
     node.prev.next = new_node
     node.prev = new_node
-    node.next = new_node if node.next.value == node.value
-    @current_index = ix
     @current_node = new_node
     @size += 1
   end
 
   def delete(relative_ix)
-    ix = (@current_index + relative_ix) % @size
-    node = find_node(ix)
-    next_node = node.next
-    prev_node = node.prev
-    next_node.prev = prev_node
-    prev_node.next = next_node
-    @current_index = ix
+    node = find_node(@current_node, relative_ix)
+    node.next.prev = node.prev
+    node.prev.next = node.next
     @current_node = node.next
     @size -= 1
     node.value
   end
 
-  def find_node(ix)
-    index = @current_index
-    node = @current_node
-    direction = ix <=> index
-    while index != ix
-      index += direction
-      node = direction == 1 ? node.next : node.prev
+  private
+
+  def find_node(base_node, relative_ix)
+    if relative_ix == 0
+      base_node
+    elsif relative_ix < 0
+      find_node(base_node.prev, relative_ix + 1)
+    else
+      find_node(base_node.next, relative_ix - 1)
     end
-    node
   end
 end
 
-def main(nr_of_players, nr_of_marbles) # rubocop:todo Metrics/MethodLength
+def high_score(nr_of_players, nr_of_marbles)
   circle = Circle.new
   next_marble = 1
   scores = Hash.new(0)
   loop do
     (1..nr_of_players).each do |player|
-      points = 0
       if next_marble % 23 == 0
-        points += next_marble + circle.delete(-7)
+        scores[player] += next_marble + circle.delete(-7)
       else
         circle.insert(2, next_marble)
       end
+      return scores.values.max if next_marble > nr_of_marbles
+
       next_marble += 1
-      scores[player] += points
-      return scores.values.max if next_marble > nr_of_marbles + 1
     end
   end
 end
 
 def show(nr_of_players, nr_of_marbles)
-  result = main(nr_of_players, nr_of_marbles)
+  result = high_score(nr_of_players, nr_of_marbles)
   debug "#{nr_of_players} players; last marble is worth #{nr_of_marbles} points: " \
         "high score is #{result}"
   result
