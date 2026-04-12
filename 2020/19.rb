@@ -16,10 +16,10 @@
 def main
   input = File.read('19.txt')
   messages, rules = parse(input)
-  debug messages.select { |m| ok?(rules, m) }.size # 178
+  debug(messages.select { |m| ok?(rules, m) }.size) # 178
 end
 
-def parse(input) # rubocop:todo Metrics/MethodLength
+def parse(input)
   rules = {}
   messages = []
   input.lines.map(&:chomp).each do |line|
@@ -51,7 +51,7 @@ end
 SequenceOf = Struct.new(:elements) do
   def matching_length(msg)
     elements.reduce(0) do |a, e|
-      next_bit = matching_length_for(e, msg[a..-1])
+      next_bit = matching_length_for(e, msg[a..])
       break 0 if next_bit == 0
 
       a + next_bit

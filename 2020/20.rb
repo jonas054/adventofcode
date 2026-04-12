@@ -117,13 +117,13 @@ def main(input)
 
   edges = []
   tiles.each do |id, rows|
-    transformations(rows).each_value { |transform| edges << [transform.first, id] }
+    transformations(rows).each_value { edges << [_1.first, id] }
   end
 
   neighbors = Hash.new { Set.new }
   edges.sort
        .each_cons(2)
-       .select { |a, b| a.first == b.first }
+       .select { _1.first == _2.first }
        .map { |x, y| [x[1], y[1]] }
        .each do |a, b|
     neighbors[a] += [b]
@@ -131,7 +131,7 @@ def main(input)
   end
 
   # 18449208814679
-  debug neighbors.select { |_key, list| list.length == 2 }.keys.reduce(:*)
+  debug(neighbors.select { _2.length == 2 }.keys.reduce(:*))
 end
 
 def parse(input)
@@ -162,12 +162,8 @@ def transformations(rows)
   }
 end
 
-def left(rows)
-  flip(rows).transpose
-end
+def left(rows) = flip(rows).transpose
 
-def flip(rows)
-  rows.map(&:reverse)
-end
+def flip(rows) = rows.map(&:reverse)
 
 main(input)

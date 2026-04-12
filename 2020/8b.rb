@@ -12,11 +12,11 @@
 
 input = File.read('8.txt')
 
-def run(program) # rubocop:todo Metrics/MethodLength
+def run(program)
   pc = acc = 0
   executed_lines = []
   loop do
-    raise "Address #{pc} out of bounds" unless (0...program.size).include?(pc)
+    raise("Address #{pc} out of bounds") unless (0...program.size).include?(pc)
 
     executed_lines << pc
     instruction, argument = program[pc]
@@ -29,7 +29,7 @@ def run(program) # rubocop:todo Metrics/MethodLength
 end
 
 def parse(line)
-  raise line unless line =~ /([a-z]{3}) ([+-]\d+)/
+  raise(line) unless line =~ /([a-z]{3}) ([+-]\d+)/
 
   [$1, $2.to_i]
 end

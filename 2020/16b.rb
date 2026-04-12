@@ -33,11 +33,9 @@ def only_one_matching(values)
   matches.first.first if matches.size == 1
 end
 
-def within_any_range?(values, ranges)
-  values.all? { |n| ranges.any? { |r| r.include?(n) } }
-end
+def within_any_range?(values, ranges) = values.all? { |n| ranges.any? { |r| r.include?(n) } }
 
-def parse(input) # rubocop:todo Metrics/MethodLength
+def parse(input)
   @valid_ranges = {}
   @ticket_values = Hash.new([])
   key = nil

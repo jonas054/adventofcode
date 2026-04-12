@@ -1,6 +1,7 @@
 task :default do
-  sh 'rubocop -A --disable-uncorrectable 20*.rb'
-  ruby '-I. -rrainbow -rdebugging 20.rb'
+  newest = Dir['[0-9b]*.rb'].max_by { File.new(_1).mtime }
+  sh "rubocop #{newest}"
+  ruby "-I. -rrainbow -rdebugging #{newest}"
 end
 
 task :fifteen do

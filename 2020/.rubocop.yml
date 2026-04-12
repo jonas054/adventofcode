@@ -2,6 +2,7 @@ inherit_from: .rubocop_todo.yml
 
 AllCops:
   NewCops: enable
+  TargetRubyVersion: '3.0'
 
 Style/PerlBackrefs:
   Enabled: false
@@ -23,3 +24,11 @@ Naming/MethodParameterName:
 
 Layout/LineLength:
   Max: 100
+
+Style/MethodCallWithArgsParentheses:
+  Enabled: true
+  IgnoredMethods:
+    - puts
+
+Style/NumberedParametersLimit:
+  Max: 3  
