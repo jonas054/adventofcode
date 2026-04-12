@@ -16,22 +16,17 @@ EXAMPLE = <<~TEXT
   #....#..#
 TEXT
 
-@search = {}
-
 def main(input)
   input.split("\n\n").sum do |pattern|
     lines = pattern.lines.map(&:chomp)
-    original = find_mirror_point_and_direction(lines)
+    original = find_mirror_point_and_direction(lines, nil, nil)
     found = nil
     lines.each do |line|
       line.length.times do |i|
         flip(line, i)
         new = find_mirror_point_and_direction(lines, *original)
         flip(line, i)
-        if new.first
-          found = new
-          break
-        end
+        found = new and break if new.first
       end
       break if found
     end
@@ -45,7 +40,7 @@ end
 
 def transpose(lines) = lines.map(&:chars).transpose.map(&:join)
 
-def find_mirror_point_and_direction(lines, exclude_mp = nil, exclude_dir = nil)
+def find_mirror_point_and_direction(lines, exclude_mp, exclude_dir)
   mp = find_mirror_point(lines, exclude_dir == :vertical ? exclude_mp : nil)
   if mp.empty?
     exclude_mp = nil if exclude_dir == :vertical

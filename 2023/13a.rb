@@ -16,8 +16,6 @@ EXAMPLE = <<~TEXT
   #....#..#
 TEXT
 
-@search = {}
-
 def main(input)
   input.split("\n\n").sum do |pattern|
     mirror_point = find_mirror_point(pattern.lines)

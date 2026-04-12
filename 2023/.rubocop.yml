@@ -49,5 +49,5 @@ Style/FormatStringToken:
 Security/Eval:
   Enabled: false
 
-Metrics:
-  Enabled: false
+# Metrics:
+#   Enabled: false

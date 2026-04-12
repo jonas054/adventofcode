@@ -11,7 +11,7 @@ EXAMPLE = <<~TEXT
   XXX = (XXX, XXX)
 TEXT
 
-def main(input)
+def main(input) # rubocop:disable Metrics/MethodLength, Metrics/AbcSize
   map = {}
   path = nil
   input.lines.each do |line|
@@ -39,7 +39,8 @@ def main(input)
   ix
 end
 
-def run(path, map)
+# Runs the path.
+def run(path, map) # rubocop:disable Metrics/MethodLength, Metrics/AbcSize
   spots = map.keys.select { _1.end_with?('A') }
   history = [spots.dup]
   intervals = [nil] * spots.length
