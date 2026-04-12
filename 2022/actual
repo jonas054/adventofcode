@@ -1,0 +1,25 @@
+{"AA"=>["DD", "II", "BB"],
+ "BB"=>["CC", "AA"],
+ "CC"=>["DD", "BB"],
+ "DD"=>["CC", "AA", "EE"],
+ "EE"=>["FF", "DD"],
+ "FF"=>["EE", "GG"],
+ "GG"=>["FF", "HH"],
+ "HH"=>["GG"],
+ "II"=>["AA", "JJ"],
+ "JJ"=>["II"]}
+{"AA"=>0,
+ "BB"=>13,
+ "CC"=>2,
+ "DD"=>20,
+ "EE"=>3,
+ "FF"=>0,
+ "GG"=>0,
+ "HH"=>22,
+ "II"=>0,
+ "JJ"=>21}
+== Minute 1 ==
+No valves are open.
+You move to valve DD.
+
+nil

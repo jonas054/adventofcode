@@ -2,6 +2,18 @@ require './18a'
 
 def main(input)
   @cubes = parse(input).map { [_1, 1] }.to_h
+  either = @cubes.merge(find_the_outside)
+  trapped = {}
+  each_position(1) { |pos| trapped[pos] = 1 unless either.key?(pos) }
+
+  either = @cubes.merge(trapped)
+  blocked_surfaces = @cubes.keys.map { |cube| DIRECTIONS.map { either.key?(cube + _1) } }
+                           .flatten
+                           .count(true)
+  p @cubes.size * 6 - blocked_surfaces
+end
+
+def find_the_outside
   the_outside = {}
   x0, x1, y0, y1, z0, z1 = x_min, x_max, y_min, y_max, z_min, z_max
   each_position(0) do |pos|
@@ -11,8 +23,9 @@ def main(input)
   end
   loop do
     connected_to_air = {}
+    either = @cubes.merge(the_outside)
     each_position(1) do |pos|
-      next if the_outside.key?(pos) || @cubes.key?(pos)
+      next if either.key?(pos)
 
       connected_to_air[pos] = 1 if DIRECTIONS.map { the_outside.key?(pos + _1) }.any?
     end
@@ -20,16 +33,7 @@ def main(input)
 
     the_outside.merge!(connected_to_air)
   end
-
-  either = @cubes.merge(the_outside)
-  trapped = {}
-  each_position(1) { |pos| trapped[pos] = 1 unless either.key?(pos) }
-
-  either = @cubes.merge(trapped)
-  blocked_surfaces = @cubes.keys.map { |cube| DIRECTIONS.map { either.key?(cube + _1) } }
-                           .flatten
-                           .count(true)
-  p @cubes.size * 6 - blocked_surfaces
+  the_outside
 end
 
 def each_position(offset)
