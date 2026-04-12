@@ -1,0 +1,4 @@
+task :default do
+  ruby '1.rb'
+  sh 'rubocop -a --disable-uncorrectable'
+end
