@@ -1,4 +1,6 @@
+SRC = Dir['*.rb'].max_by { File.mtime it }
+
 task :default do
-  sh 'rubocop -A --disable-uncorrectable 13*.rb'
-  ruby '-I../2020 -rrainbow -rdebugging 13.rb'
+  sh 'rubocop -a'
+  ruby "-I../2020 -rrainbow -rdebugging #{SRC}"
 end
