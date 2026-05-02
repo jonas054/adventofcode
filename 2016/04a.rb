@@ -17,7 +17,7 @@ def run(input)
     letters, sector_id, checksum = $1.chars - ['-'], $2.to_i, $3
     word = letters.group_by(&:to_s)
                   .group_by { _2.length }
-                  .transform_values { _1.map(&:first).sort }
+                  .transform_values { it.map(&:first).sort }
                   .sort
                   .reverse
                   .to_h

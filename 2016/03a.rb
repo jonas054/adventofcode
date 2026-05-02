@@ -5,7 +5,7 @@ end
 def count_triangles(values)
   values.count do |data|
     data.each_with_index.all? do |length, ix|
-      length.to_i < [1, 2].map { data[(ix + _1) % 3].to_i }.sum
+      length.to_i < [1, 2].map { data[(ix + it) % 3].to_i }.sum
     end
   end
 end

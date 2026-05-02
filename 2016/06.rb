@@ -19,15 +19,15 @@ TEXT
 
 def main(input)
   letters = input.lines.first.length.times.map do |x|
-    yield(input.lines.map { _1[x] }.tally).first
+    yield(input.lines.map { it[x] }.tally).first
   end
   puts letters.join
 end
 
 # Part 1
-main(EXAMPLE) { _1.max_by(&:last) }
-main(File.read('6.input')) { _1.max_by(&:last) }
+main(EXAMPLE) { it.max_by(&:last) }
+main(File.read('6.input')) { it.max_by(&:last) }
 
 # Part 2
-main(EXAMPLE) { _1.min_by(&:last) }
-main(File.read('6.input')) { _1.min_by(&:last) }
+main(EXAMPLE) { it.min_by(&:last) }
+main(File.read('6.input')) { it.min_by(&:last) }

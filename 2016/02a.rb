@@ -15,7 +15,7 @@ def run(input, keys, x, y)
       when 'L' then x -= 1
       when 'R' then x += 1
       end
-      x, y = old if [x, y].any? { _1 < 0 || _1 >= keys.size } || keys[y][x] == ' '
+      x, y = old if [x, y].any? { it < 0 || it >= keys.size } || keys[y][x] == ' '
     end
     keys[y][x]
   end.join
