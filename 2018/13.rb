@@ -81,12 +81,14 @@ end
 
 NICE_ARROWS = { '>' => '▶', '<' => '◀', '^' => '▲', 'v' => '▼' }.freeze
 
+print "\033[2J" # Clear screen.
 setup(input)
+sleep_time = 0.1
 catch(:exit) do
   loop do
     run_one_tick
     # Set cursor at top left.
-    puts "\033[0;0H", @track.join.gsub(/[><^v]/) { |match| Rainbow(NICE_ARROWS[match]).green }.to_s
-    sleep 0.05
+    puts "\033[0;0H", @track.join.gsub(/[><^v]/) { Rainbow(NICE_ARROWS[it]).green }
+    sleep sleep_time *= 0.995
   end
 end
