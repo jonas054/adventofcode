@@ -45,7 +45,10 @@ def run_one_tick
   @new_track = @track.map(&:dup)
   @track.each_with_index do |row, y|
     row.chars.each_with_index do |char, x|
-      move(Complex(x, y), x + DIRECTIONS[char].real, y + DIRECTIONS[char].imag) if cart?(char)
+      if cart?(char)
+        move(Complex(x, y), x + DIRECTIONS[char].real,
+             y + DIRECTIONS[char].imag)
+      end
     end
   end
   @track = @new_track

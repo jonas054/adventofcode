@@ -30,7 +30,9 @@ input.lines.each do |line|
 end
 
 def sum(state, leftmost_number)
-  state.chars.each_with_index.map { |pot, ix| pot == '#' ? leftmost_number + ix : 0 }.sum
+  state.chars.each_with_index.map do |pot, ix|
+    pot == '#' ? leftmost_number + ix : 0
+  end.sum
 end
 
 leftmost_number = 0
@@ -52,7 +54,7 @@ leftmost_number = 0
   end
   state = next_state
   while state.start_with?('.....')
-    state = state[1..-1]
+    state = state[1..]
     leftmost_number += 1
   end
 end

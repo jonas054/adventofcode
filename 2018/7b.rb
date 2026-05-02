@@ -13,7 +13,7 @@ input = File.read('7.txt')
 BASE_TIME = 60
 NR_OF_WORKERS = 5
 
-def main(input) # rubocop:todo Metrics/MethodLength
+def main(input)
   parse(input)
   time = 0
   @available = @results.keys - @prerequisites.keys
@@ -30,8 +30,8 @@ def main(input) # rubocop:todo Metrics/MethodLength
 end
 
 def parse(input)
-  @prerequisites = Hash.new([])
-  @results = Hash.new([])
+  @prerequisites = Hash.new([]) # rubocop:todo Lint/SharedMutableDefault
+  @results = Hash.new([]) # rubocop:todo Lint/SharedMutableDefault
 
   input.split(/\s*\n\s*/).each do |line|
     next unless line =~ /Step (\w+) must be finished before step (\w+) can begin./
@@ -60,7 +60,7 @@ def work_for_one_second(time)
 end
 
 def handle_finished_work
-  @workers.select { |_key, value| value.zero? }.each do |item, _value|
+  @workers.select { |_key, value| value.zero? }.each_key do |item|
     handle_one_finished_item(item)
   end
   @workers.delete_if { |_key, value| value.zero? }
@@ -69,7 +69,9 @@ end
 def handle_one_finished_item(item)
   @finished ||= []
   @finished << item
-  new_available = @results[item].select { |n| (@prerequisites[n] - @finished).empty? }
+  new_available = @results[item].select do |n|
+    (@prerequisites[n] - @finished).empty?
+  end
   if new_available.any?
     warning "Finished #{item} so can start with #{new_available.join(',')}"
     @available += new_available

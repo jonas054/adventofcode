@@ -82,12 +82,13 @@ height.times do |y|
     min_ix = coordinates.size.times.sort_by do |ix|
       distance(coordinates[ix].first, coordinates[ix].last, x, y)
     end
-    grid[y][x] = if distance(coordinates[min_ix[0]].first, coordinates[min_ix[0]].last, x, y) ==
-                    distance(coordinates[min_ix[1]].first, coordinates[min_ix[1]].last, x, y)
-                   0
-                 else
-                   min_ix[0] * -1 - 1
-                 end
+    grid[y][x] =
+      if distance(coordinates[min_ix[0]].first, coordinates[min_ix[0]].last, x, y) ==
+         distance(coordinates[min_ix[1]].first, coordinates[min_ix[1]].last, x, y)
+        0
+      else
+        (min_ix[0] * -1) - 1
+      end
   end
 end
 
@@ -107,8 +108,8 @@ print 'largest non-infinite area: ',
       grid.flatten
           .map(&:abs)
           .group_by(&:to_i)
-          .map { |key, array| [key, array.length] }
-          .reject { |key, _count| infinite_indexes.keys.include?(key) }
+          .to_h { |key, array| [key, array.length] }
+          .except(*infinite_indexes.keys)
           .map(&:last)
           .max,
       "\n"

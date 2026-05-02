@@ -4,7 +4,9 @@ input = File.read('5.input').strip
 
 def react(polymer)
   p polymer.length
-  reacting = polymer.chars.each_cons(2).find { |a, b| a.downcase == b.downcase && a != b }
+  reacting = polymer.chars.each_cons(2).find do |a, b|
+    a.downcase == b.downcase && a != b
+  end
   if reacting
     polymer.sub(reacting.join, '')
   else

@@ -2,7 +2,7 @@
 
 input = File.read('8.txt').split.map(&:to_i)
 
-def read(numbers, start_ix) # rubocop:todo Metrics/MethodLength
+def read(numbers, start_ix)
   nr_of_children = numbers[start_ix]
   nr_of_meta = numbers[start_ix + 1]
   offset = 2

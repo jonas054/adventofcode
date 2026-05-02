@@ -1,6 +1,6 @@
 def power_level(x, y, serial_number)
   rack_id = x + 10
-  hundreds(rack_id * (rack_id * y + serial_number)) - 5
+  hundreds(rack_id * ((rack_id * y) + serial_number)) - 5
 end
 
 def hundreds(n)

@@ -5,7 +5,7 @@ def power_level(x, y, serial_number)
   @grid[serial_number][y] ||= []
   @grid[serial_number][y][x] ||= begin
     rack_id = x + 10
-    hundreds(rack_id * (rack_id * y + serial_number)) - 5
+    hundreds(rack_id * ((rack_id * y) + serial_number)) - 5
   end
   # info x: x, y: y, power_level: r
 end

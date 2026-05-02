@@ -35,7 +35,11 @@
 input = File.read('10.txt')
 
 stars = input.lines.map do |line|
-  raise line unless line =~ /position=< *([-0-9]+), *([-0-9]+)> velocity=< *([-0-9]+), *([-0-9]+)>/
+  # rubocop:todo Layout/LineLength
+  unless line =~ /position=< *([-0-9]+), *([-0-9]+)> velocity=< *([-0-9]+), *([-0-9]+)>/
+    raise line
+  end
+  # rubocop:enable Layout/LineLength
 
   { position: Complex($1.to_i, $2.to_i), velocity: Complex($3.to_i, $4.to_i) }
 end

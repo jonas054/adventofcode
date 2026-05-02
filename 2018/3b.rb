@@ -7,7 +7,7 @@
 raw = File.read('3.input')
 
 def product(x0, width, y0, height)
-  (x0...x0 + width).to_a.product((y0...y0 + height).to_a)
+  (x0...(x0 + width)).to_a.product((y0...(y0 + height)).to_a)
 end
 
 overlapping = {}

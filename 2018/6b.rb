@@ -73,7 +73,11 @@ end
 
 grid = Array.new(height) { Array.new(width) { 0 } }
 height.times do |y|
-  width.times { |x| coordinates.each { |coord| grid[y][x] += distance(coord, x, y) } }
+  width.times do |x|
+    coordinates.each do |coord|
+   grid[y][x] += distance(coord, x, y) # rubocop:todo Layout/IndentationWidth
+    end
+  end
 end
 
 print 'Number of locations with short total distance: ',

@@ -11,7 +11,7 @@ def main(nr_of_players, nr_of_marbles)
   end
 end
 
-def insert # rubocop:todo Metrics/MethodLength
+def insert
   points = 0
   if @next_marble % 23 == 0
     points += @next_marble

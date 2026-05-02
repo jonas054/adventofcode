@@ -112,8 +112,8 @@ input = <<~INPUT
   Step Q must be finished before step D can begin.
 INPUT
 
-@prerequisites = Hash.new([])
-@results = Hash.new([])
+@prerequisites = Hash.new([]) # rubocop:todo Lint/SharedMutableDefault
+@results = Hash.new([]) # rubocop:todo Lint/SharedMutableDefault
 
 input.split(/\s*\n\s*/).each do |line|
   next unless line =~ /Step (\w+) must be finished before step (\w+) can begin./
