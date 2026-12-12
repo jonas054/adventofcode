@@ -17,3 +17,9 @@ Style/NumericPredicate:
 
 Style/ZeroLengthPredicate:
   Enabled: false
+
+Style/MutableConstant:
+  Enabled: false
+
+Naming/MethodParameterName:
+  Enabled: false

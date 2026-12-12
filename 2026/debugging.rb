@@ -35,7 +35,7 @@ def assert(condition)
   raise "FAILED: #{read_code(caller[0])}" unless condition
 end
 
-def assert_equal(a, b) # rubocop:disable Naming/MethodParameterName
+def assert_equal(a, b)
   return if a == b
 
   saved = @debugging
