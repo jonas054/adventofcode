@@ -62,7 +62,7 @@ EXAMPLE = <<~TEXT
 TEXT
 
 def process(text)
-  text.split("\n\n").map { _1.split("\n") }
+  text.split("\n\n").map { it.split("\n") }
 end
 
 def count_squares(map)
@@ -81,5 +81,5 @@ def count_squares_for(map, x, y)
   end
 end
 
-process(EXAMPLE).each { green count_squares(_1) }
+process(EXAMPLE).each { green count_squares(it) }
 p count_squares(process(File.read('03.txt')).flatten) # 303

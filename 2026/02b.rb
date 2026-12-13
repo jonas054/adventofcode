@@ -12,7 +12,7 @@ def main(program)
 end
 
 def longest_distance(chars, index)
-  chars.max_by { count_steps(_1, index) }
+  chars.max_by { count_steps(it, index) }
 end
 
 def count_steps(char, index)

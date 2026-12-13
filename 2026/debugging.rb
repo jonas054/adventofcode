@@ -11,24 +11,24 @@ def output_with_color(color, *args)
   args
 end
 
-def debug(*args)
-  output_with_color :yellow, *args
+def debug(*)
+  output_with_color(:yellow, *)
 end
 
-def info(*args)
-  output_with_color :cyan, *args
+def info(*)
+  output_with_color(:cyan, *)
 end
 
-def warning(*args)
-  output_with_color :pink, *args
+def warning(*)
+  output_with_color(:blue, *)
 end
 
-def error(*args)
-  output_with_color :red, *args
+def error(*)
+  output_with_color(:red, *)
 end
 
-def green(*args)
-  output_with_color :green, *args
+def green(*)
+  output_with_color(:green, *)
 end
 
 def assert(condition)
